@@ -1,181 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zeph's Portfolio</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Z. Ansah</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <div class="progress" id="progress"></div>
 
-<header class="navbar">
-  <div class="logo"></div>
+<header>
   <nav>
-    <ul>
-      <li><a href="#hero">INTRODUCTION</a></li>
-      <li><a href="#projects">PROJECTS</a></li>
-      <li><a href="#" onclick="downloadResume(event)">RESUME</a></li>
-      <li><a href="#about">CURRICULUM VITAE</a></li>
-    </ul>
+    <div class="navname" id="logo">Z. Ansah</div>
+    <div class="nav-spacer"></div>
+
+    <button class="search-trigger-mobile" id="search-trigger-mobile" aria-label="Search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+    </button>
+
+    <label class="header-search" id="header-search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input type="text" id="site-search" placeholder="Search projects, or run a command…" autocomplete="off" readonly>
+      <span class="kbd-hint">⌘K</span>
+    </label>
+
+    <span class="clock" id="clock">--:--:--</span>
   </nav>
-  <div class="menu-icon"></div>
 </header>
 
-<section class="hero" id="hero">
-  <img src="photos/run.jpg" alt="Hero banner" class="hero-image">
-  <div class="search-container">
-    <input type="text" id="searchInput" placeholder="Search...">
-    <div class="search-dropdown" id="searchDropdown"></div>
-  </div>
-</section>
+<div class="spotlight" id="spotlight" style="position:fixed;inset:0;pointer-events:none;z-index:5;opacity:0;transition:opacity .3s ease;"></div>
 
-<footer class="bottom-bar">
-  <h1>PORTFOLIO</h1>
-  <a href="https://github.com/Zansah" class="book-btn">GitHub</a>
-</footer>
+<div class="dots-nav" id="dots-nav" style="position:fixed;right:20px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:15;">
+  <button data-target="work" title="Live Projects"></button>
+  <button data-target="skills" title="Skills"></button>
+  <button data-target="news" title="News"></button>
+  <button data-target="terminal-section" title="Terminal"></button>
+  <button data-target="contact" title="Contact"></button>
+</div>
+<style>
+  .dots-nav button{ width:8px; height:8px; border-radius:50%; border:1px solid var(--gray); background:transparent; cursor:pointer; padding:0; transition:.2s; }
+  .dots-nav button.active{ background:var(--fg); border-color:var(--fg); transform:scale(1.3); }
+  @media (max-width:900px){ .dots-nav{ display:none; } }
+</style>
 
-<section class="full-page" id="introduction">
-  <h1>Introduction</h1>
-  <p>info</p>
-</section>
-
-<section class="full-page" id="projects">
-  <div class="projects-header">
-    <h1 class="recent-title">Recent Projects</h1>
-    <div class="project-filter">
-      <select id="projectCategory" class="custom-select">
-        <option value="data">Data Analytics</option>
-        <option value="web">Web Development</option>
-        <option value="ml">Machine Learning</option>
-      </select>
-    </div>
-  </div>
-  <div class="project-grid">
-    <!-- cards will be loaded via JavaScript -->
-  </div>
-</section>
-
-<div class="to-top" onclick="scrollToTop()">TO THE SURFACE ▲</div>
-
-<script>
-  function scrollToTop() {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  // Project data
-  const projectData = {
-    data: [
-      { id: "covid", title: "Covid Geo Analysis", img: "project1.jpg", desc: "Analyzed Covid infection data..." },
-      { id: "sentiment", title: "App Sentiment Study", img: "project2.jpg", desc: "Studied app usage vs sentiment..." },
-      { id: "sales", title: "Sales Forecast", img: "project3.jpg", desc: "Predicted sales trends with high accuracy." },
-      { id: "etl", title: "Retail ETL Pipeline", img: "project4.jpg", desc: "Built scalable ETL for retail analytics." }
-    ],
-    web: [
-      { id: "portfolio", title: "Portfolio Website", img: "web1.jpg", desc: "Responsive portfolio site with HTML/CSS/JS." },
-      { id: "store", title: "E-commerce Store", img: "web2.jpg", desc: "Online shop with checkout system." },
-      { id: "blogcms", title: "Blog CMS", img: "web3.jpg", desc: "Content management system for blogging." },
-      { id: "landing", title: "Landing Page", img: "web4.jpg", desc: "Marketing landing page with forms." }
-    ],
-    ml: [
-      { id: "classifier", title: "Image Classifier", img: "ml1.jpg", desc: "CNN model for image recognition." },
-      { id: "chatbot", title: "Chatbot NLP", img: "ml2.jpg", desc: "Conversational chatbot using transformers." },
-      { id: "stock", title: "Stock Predictor", img: "ml3.jpg", desc: "Predicted market trends using LSTM." },
-      { id: "segment", title: "Customer Segmentation", img: "ml4.jpg", desc: "Clustered customers for marketing." }
-    ]
-  };
-
-  const categorySelect = document.getElementById('projectCategory');
-  const projectGrid = document.querySelector('.project-grid');
-
-  function loadProjects(category) {
-    projectGrid.innerHTML = '';
-    projectData[category].forEach(proj => {
-      const card = document.createElement('a');
-      card.className = 'project-card';
-      card.href = `project.html?id=${proj.id}`;
-      card.innerHTML = `
-        <div class="project-image-container">
-          <img src="${proj.img}" alt="${proj.title}">
-          <div class="project-title">${proj.title}</div>
-        </div>
-        <div class="project-desc">${proj.desc}</div>
-      `;
-      projectGrid.appendChild(card);
-    });
-  }
-
-  loadProjects(categorySelect.value);
-  categorySelect.addEventListener('change', e => loadProjects(e.target.value));
-
-  const allProjects = Object.values(projectData).flat();
-  const searchInput = document.getElementById('searchInput');
-  const searchDropdown = document.getElementById('searchDropdown');
-  const searchContainer = document.querySelector('.search-container');
-
-  const recommendedProjects = allProjects.slice(0, 5);
-
-  function showDropdown(projects) {
-    searchDropdown.innerHTML = '';
-    if (projects.length === 0) {
-      searchDropdown.innerHTML = '<div class="dropdown-item">No results found</div>';
-    } else {
-      projects.forEach(proj => {
-        const item = document.createElement('div');
-        item.textContent = proj.title;
-        item.classList.add('dropdown-item');
-        item.addEventListener('click', () => {
-          window.location.href = `project.html?id=${proj.id}`;
-        });
-        searchDropdown.appendChild(item);
-      });
-    }
-    searchDropdown.style.display = 'block';
-  }
-
-  searchInput.addEventListener('focus', () => {
-    searchContainer.classList.add('active');
-    if (searchInput.value.trim() === '') {
-      showDropdown(recommendedProjects);
-    }
-  });
-
-  searchInput.addEventListener('input', () => {
-    const query = searchInput.value.trim().toLowerCase();
-    if (query === '') {
-      showDropdown(recommendedProjects);
-      return;
-    }
-    const filtered = allProjects.filter(proj => proj.title.toLowerCase().includes(query));
-    showDropdown(filtered);
-  });
-
-  searchInput.addEventListener('blur', () => {
-    setTimeout(() => {
-      searchDropdown.style.display = 'none';
-      searchContainer.classList.remove('active');
-    }, 150);
-  });
-
-  document.addEventListener('click', (e) => {
-    if (!searchContainer.contains(e.target)) {
-      searchDropdown.style.display = 'none';
-      searchContainer.classList.remove('active');
-    }
-  });
-
-  function downloadResume(event) {
-    event.preventDefault();
-    const confirmDownload = window.confirm("Do you want to download my resume?");
-    if (confirmDownload) {
-      const link = document.createElement('a');
-      link.href = 'files/Ansah_Zephaniah_FederalResume-2.pdf'; 
-      link.download = 'ZephaniahAnsah_Resume.pdf';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    }
-  }
-</script>
+<div class="wrap-wide">
 </body>
 </html>
