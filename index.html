@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Z. Ansah</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
     <div class="progress" id="progress"></div>
@@ -44,5 +45,32 @@
 </style>
 
 <div class="wrap-wide">
+
+  <!-- ===================== NEW HERO / GALLERY ===================== -->
+  <section class="hero">
+    <div class="hero-ghost" id="hero-ghost">HELLO WORLD</div>
+
+    <div class="hero-top">
+      <div class="hero-copy">
+        <div class="hero-eyebrow"><span class="dim"></span><span id="hero-tz">Local time · --:--</span></div>
+        <h1 class="hero-greeting" id="hero-greeting">Good afternoon<span class="gcursor">&nbsp;</span></h1>
+        <p class="hero-sub">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Tap a card to expand it, or filter by type.</p>
+      </div>
+
+      <div class="gallery-filters" id="gallery-filters">
+        <button class="filter-btn active" data-filter="all">All <span>(5)</span></button>
+        <button class="filter-btn" data-filter="article">Articles <span>(3)</span></button>
+        <button class="filter-btn" data-filter="design">Design <span>(2)</span></button>
+      </div>
+    </div>
+
+    <div class="gallery-wrap" id="gallery-wrap">
+      <div class="gallery-scroll" id="gallery-scroll">
+        <div class="gallery-track" id="gallery-track"></div>
+      </div>
+    </div>
+  </section>
+  <!-- ===================== END NEW HERO / GALLERY ===================== -->ß
+
 </body>
 </html>
